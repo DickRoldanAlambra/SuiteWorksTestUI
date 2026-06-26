@@ -1,0 +1,66 @@
+<mat-toolbar color="primary" class="toolbar">
+  <span class="title">Employee Management System</span>
+
+  <span class="spacer"></span>
+
+  <button mat-icon-button>
+    <mat-icon>account_circle</mat-icon>
+  </button>
+</mat-toolbar>
+
+<mat-sidenav-container class="container">
+
+  <mat-sidenav mode="side" opened class="sidenav">
+
+    <div class="logo">
+      <mat-icon>groups</mat-icon>
+      <h3>EMS</h3>
+    </div>
+
+    <mat-nav-list>
+
+      <a mat-list-item
+         routerLink="/employees"
+         routerLinkActive="active">
+
+        <mat-icon>people</mat-icon>
+
+        <span>Employees</span>
+
+      </a>
+
+      <a mat-list-item
+         routerLink="/departments"
+         routerLinkActive="active">
+
+        <mat-icon>business</mat-icon>
+
+        <span>Departments</span>
+
+      </a>
+
+      <a mat-list-item
+         routerLink="/positions"
+         routerLinkActive="active">
+
+        <mat-icon>badge</mat-icon>
+
+        <span>Positions</span>
+
+      </a>
+
+    </mat-nav-list>
+
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+
+    <div class="content">
+
+      <router-outlet></router-outlet>
+
+    </div>
+
+  </mat-sidenav-content>
+
+</mat-sidenav-container>
