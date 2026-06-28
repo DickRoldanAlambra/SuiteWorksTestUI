@@ -80,7 +80,7 @@ export class EmployeeForm implements OnInit {
 
   loadDepartments() {
 
-    this.departmentService.getDepartments().subscribe(res => {
+    this.departmentService.getActiveDepartments().subscribe(res => {
 
       this.departments = res;
 
@@ -90,7 +90,7 @@ export class EmployeeForm implements OnInit {
 
   loadPositions() {
 
-    this.positionService.getPositions().subscribe(res => {
+    this.positionService.getActivePositions().subscribe(res => {
 
       this.positions = res;
 

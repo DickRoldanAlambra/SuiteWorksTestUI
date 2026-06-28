@@ -18,6 +18,10 @@ export class DepartmentService {
     return this.http.get<Department[]>(`${this.apiUrl}/departments`);
   }
 
+  getActiveDepartments(): Observable<Department[]> {
+    return this.http.get<Department[]>(`${this.apiUrl}/departments/active`);
+  }
+
   getDepartment(id: number): Observable<Department> {
     return this.http.get<Department>(`${this.apiUrl}/departments/${id}`);
   }

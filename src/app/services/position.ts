@@ -19,6 +19,10 @@ export class PositionService {
         return this.http.get<Position[]>(`${this.apiUrl}/positions`);
     }
 
+    getActivePositions(): Observable<Position[]> {
+        return this.http.get<Position[]>(`${this.apiUrl}/positions/active`);
+    }
+
     getPosition(id: number): Observable<Position> {
         return this.http.get<Position>(`${this.apiUrl}/positions/${id}`);
     }
