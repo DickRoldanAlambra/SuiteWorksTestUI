@@ -1,0 +1,13 @@
+mat-dialog-content{
+    min-width:350px;
+}
+
+h2{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.delete-btn{
+     background-color: var(--mat-sys-error);
+     color: var(--mat-sys-on-error);
+}

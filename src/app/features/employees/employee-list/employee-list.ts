@@ -14,6 +14,8 @@ import { Employee } from '../../../models/employee';
 import { MatDialog } from '@angular/material/dialog';
 import { EmployeeForm } from '../employee-form/employee-form';
 
+import { ConfirmDialog } from '../../../shared/confirm-dialog/confirm-dialog';
+
 @Component({
   standalone: true,
   selector: 'app-employee-list',
@@ -78,18 +80,29 @@ export class EmployeeList implements OnInit, AfterViewInit {
   }
 
   deleteEmployee(employee: Employee) {
-    if (confirm(`Are you sure you want to delete ${employee.name}?`)) {
-      this.EmployeeService.deleteEmployee(employee.id).subscribe({
+    const dialogRef = this.dialog.open(ConfirmDialog, {
+      width: '400px',
+      data: {
+        title: 'Confirm Delete',
+        message: `Are you sure you want to delete ${employee.name}?`,
+        confirmButtonText: 'Delete',
+        cancelButtonText: 'Cancel'
+      }
+    });
 
-        next: () => {
-          this.loadEmployees();
-        },
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.EmployeeService.deleteEmployee(employee.id).subscribe({
+          next: () => {
+            this.loadEmployees();
+          },
 
-        error: (err) => {
-          console.error('Failed to delete employee', err);
-        }
+          error: (err) => {
+            console.error('Failed to delete employee', err);
+          }
 
-      });
-    }
+        });
+      }
+    });
   }
 }

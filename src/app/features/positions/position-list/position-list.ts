@@ -13,6 +13,8 @@ import { PositionService } from '../../../services/position';
 import { Position } from '../../../models/position';
 import { PositionForm } from '../position-form/position-form';
 
+import { ConfirmDialog } from '../../../shared/confirm-dialog/confirm-dialog';
+
 
 @Component({
   selector: 'app-position-list',
@@ -77,18 +79,29 @@ export class PositionList implements OnInit, AfterViewInit {
   }
 
   deletePosition(position: Position) {
-    if (confirm(`Are you sure you want to delete ${position.positionName}?`)) {
-      this.PositionService.deletePosition(position.id).subscribe({
+    const dialogRef = this.dialog.open(ConfirmDialog, {
+      width: '400px',
+      data: {
+        title: 'Confirm Delete',
+        message: `Are you sure you want to delete ${position.positionName}?`,
+        confirmButtonText: 'Delete',
+        cancelButtonText: 'Cancel'
+      }
+    });
 
-        next: () => {
-          this.loadPositions();
-        },
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.PositionService.deletePosition(position.id).subscribe({
+          next: () => {
+            this.loadPositions();
+          },
 
         error: (err) => {
           console.error('Failed to delete position', err);
         }
 
-      });
-    }
+        });
+      }
+    });
   }
 }

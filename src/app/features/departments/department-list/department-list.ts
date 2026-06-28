@@ -14,6 +14,8 @@ import { Department } from '../../../models/department';
 import { MatDialog } from '@angular/material/dialog';
 import { DepartmentForm } from '../department-form/department-form';
 
+import { ConfirmDialog } from '../../../shared/confirm-dialog/confirm-dialog';
+
 
 
 @Component({
@@ -79,18 +81,29 @@ export class DepartmentList implements OnInit, AfterViewInit {
   }
 
   deleteDepartment(department: Department) {
-    if (confirm(`Are you sure you want to delete ${department.departmentName}?`)) {
-      this.DepartmentService.deleteDepartment(department.id).subscribe({
+    const dialogRef = this.dialog.open(ConfirmDialog, {
+      width: '400px',
+      data: {
+        title: 'Confirm Delete',
+        message: `Are you sure you want to delete ${department.departmentName}?`,
+        confirmButtonText: 'Delete',
+        cancelButtonText: 'Cancel'
+      }
+    });
 
-        next: () => {
-          this.loadDepartments();
-        },
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.DepartmentService.deleteDepartment(department.id).subscribe({
+          next: () => {
+            this.loadDepartments();
+          },
 
         error: (err) => {
           console.error('Failed to delete department', err);
         }
 
-      });
-    }
+        });
+      }
+    });
   }
 }
